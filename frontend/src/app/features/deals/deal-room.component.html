@@ -18,13 +18,20 @@
         <div class="col-lg-8">
             <nz-card class="glass-card chat-card h-100">
                 <div class="chat-messages p-3" #scrollMe [scrollTop]="scrollMe.scrollHeight">
-                    <nz-list [nzDataSource]="dealRoom()?.events || []" [nzRenderItem]="item" [nzNoResult]="undefined">
-                        <ng-template #item let-event>
-                            <div class="message-wrapper mb-3" [class.own-message]="false">
-                                <nz-comment [nzAuthor]="event.type"
-                                    [nzDatetime]="(event.createdAt | date:'shortTime') || ''">
+                    <!-- Show loading state -->
+                    <div *ngIf="isLoading()" class="text-center p-4">
+                        <nz-spin></nz-spin>
+                    </div>
+                    
+                    <!-- Show existing messages from room events -->
+                    <nz-list *ngIf="!isLoading()" [nzDataSource]="messages()" [nzRenderItem]="item" [nzNoResult]="undefined">
+                        <ng-template #item let-message>
+                            <div class="message-wrapper mb-3">
+                                <nz-comment 
+                                    [nzAuthor]="message.senderId"
+                                    [nzDatetime]="(message.timestamp | date:'shortTime') || ''">
                                     <div nz-comment-content>
-                                        <p class="text-white">{{ event.data.text }}</p>
+                                        <p class="text-white">{{ message.text }}</p>
                                     </div>
                                 </nz-comment>
                             </div>
@@ -34,7 +41,12 @@
 
                 <div class="chat-input p-3 border-top">
                     <nz-input-group [nzSuffix]="suffixIconButton">
-                        <input type="text" nz-input [(ngModel)]="newMessage" (keyup.enter)="sendMessage()"
+                        <input 
+                            type="text" 
+                            nz-input 
+                            [value]="newMessage()" 
+                            (input)="newMessage.set($any($event.target).value)"
+                            (keyup.enter)="sendMessage()"
                             placeholder="Type a message..." />
                     </nz-input-group>
                     <ng-template #suffixIconButton>

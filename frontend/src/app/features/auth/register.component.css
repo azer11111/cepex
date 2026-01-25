@@ -1,0 +1,15 @@
+.register-container {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+:host ::ng-deep .ant-input,
+:host ::ng-deep .ant-select-selector {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+}
+
+:host ::ng-deep .ant-form-item-label>label {
+    color: #8b949e;
+}

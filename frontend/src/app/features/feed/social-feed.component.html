@@ -1,0 +1,20 @@
+<div class="feed-container p-4">
+    <div class="mb-4">
+        <h2 class="text-white fw-bold">Live Social Feed</h2>
+        <p class="text-secondary">Track marketplace activities and transparent deal justifications.</p>
+    </div>
+
+    <nz-timeline nzMode="alternate">
+        <nz-timeline-item *ngFor="let item of feedItems()">
+            <nz-card class="glass-card mb-3 feed-item-card"
+                [nzTitle]="item.user?.firstName + ' ' + item.user?.lastName">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <nz-tag [nzColor]="getTagColor(item.type)">{{ item.type }}</nz-tag>
+                    <span class="text-secondary small">{{ item.createdAt | date:'medium' }}</span>
+                </div>
+                <p class="text-white mb-1">{{ item.content }}</p>
+                <p class="text-secondary small mb-0" *ngIf="item.deal">Related to: {{ item.deal.title }}</p>
+            </nz-card>
+        </nz-timeline-item>
+    </nz-timeline>
+</div>

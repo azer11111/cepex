@@ -1,0 +1,67 @@
+<div class="deal-room-container p-4">
+    <nz-card class="glass-card mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="text-white mb-1">{{ dealRoom()?.deal?.title }}</h2>
+                <span class="badge" [ngClass]="'status-' + (dealRoom()?.deal?.status | lowercase)">
+                    {{ dealRoom()?.deal?.status }}
+                </span>
+            </div>
+            <button nz-button class="btn-primary-custom">
+                Schedule Meeting
+            </button>
+        </div>
+    </nz-card>
+
+    <div class="row g-4 h-100">
+        <!-- Chat Area -->
+        <div class="col-lg-8">
+            <nz-card class="glass-card chat-card h-100">
+                <div class="chat-messages p-3" #scrollMe [scrollTop]="scrollMe.scrollHeight">
+                    <nz-list [nzDataSource]="dealRoom()?.events || []" [nzRenderItem]="item" [nzNoResult]="undefined">
+                        <ng-template #item let-event>
+                            <div class="message-wrapper mb-3" [class.own-message]="false">
+                                <nz-comment [nzAuthor]="event.type"
+                                    [nzDatetime]="(event.createdAt | date:'shortTime') || ''">
+                                    <div nz-comment-content>
+                                        <p class="text-white">{{ event.data.text }}</p>
+                                    </div>
+                                </nz-comment>
+                            </div>
+                        </ng-template>
+                    </nz-list>
+                </div>
+
+                <div class="chat-input p-3 border-top">
+                    <nz-input-group [nzSuffix]="suffixIconButton">
+                        <input type="text" nz-input [(ngModel)]="newMessage" (keyup.enter)="sendMessage()"
+                            placeholder="Type a message..." />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="primary" (click)="sendMessage()" class="send-btn">
+                            Send
+                        </button>
+                    </ng-template>
+                </div>
+            </nz-card>
+        </div>
+
+        <!-- Participants & Info -->
+        <div class="col-lg-4">
+            <nz-card class="glass-card mb-4" nzTitle="Participants">
+                <nz-list nzItemLayout="horizontal" [nzDataSource]="dealRoom()?.deal?.participants || []">
+                    <nz-list-item *ngFor="let p of dealRoom()?.deal?.participants">
+                        <nz-list-item-meta
+                            nzAvatar="https://api.dicebear.com/7.x/initials/svg?seed={{p.user.firstName}}"
+                            [nzTitle]="p.user.firstName + ' ' + p.user.lastName" [nzDescription]="p.user.email">
+                        </nz-list-item-meta>
+                    </nz-list-item>
+                </nz-list>
+            </nz-card>
+
+            <nz-card class="glass-card" nzTitle="Shared Documents">
+                <nz-empty nzNotFoundImage="simple" nzNotFoundContent="No documents shared yet"></nz-empty>
+            </nz-card>
+        </div>
+    </div>
+</div>

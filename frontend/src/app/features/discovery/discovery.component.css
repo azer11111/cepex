@@ -1,0 +1,43 @@
+.discovery-container {
+    min-height: calc(100vh - 64px);
+}
+
+.partner-card {
+    transition: transform 0.3s;
+    cursor: default;
+}
+
+.partner-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.partner-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.refresh-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.refresh-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+:host ::ng-deep .ant-badge-count {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+}

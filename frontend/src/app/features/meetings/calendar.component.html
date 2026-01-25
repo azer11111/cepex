@@ -1,0 +1,16 @@
+<div class="calendar-container p-4">
+    <nz-card class="glass-card">
+        <div class="mb-4">
+            <h2 class="text-white fw-bold">My Calendar</h2>
+            <p class="text-secondary">Track your B2B meetings and deal rooms.</p>
+        </div>
+
+        <nz-calendar>
+            <ul *nzDateCell="let date" class="events list-unstyled">
+                <li *ngFor="let m of getMeetings(date)">
+                    <nz-badge [nzStatus]="getStatusColor(m.status)" [nzText]="m.deal.title"></nz-badge>
+                </li>
+            </ul>
+        </nz-calendar>
+    </nz-card>
+</div>

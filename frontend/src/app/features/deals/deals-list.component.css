@@ -1,0 +1,12 @@
+.deals-container {
+    min-height: calc(100vh - 64px);
+}
+
+.deal-item-card {
+    transition: transform 0.2s ease;
+}
+
+.deal-item-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}

@@ -1,0 +1,27 @@
+.calendar-container {
+    min-height: calc(100vh - 64px);
+}
+
+.events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+:host ::ng-deep .ant-picker-calendar-full {
+    background: transparent;
+    color: #fff;
+}
+
+:host ::ng-deep .ant-picker-calendar-full .ant-picker-cell-inner {
+    border-top-color: var(--border-color);
+}
+
+:host ::ng-deep .ant-picker-calendar-full .ant-picker-cell-selected .ant-picker-cell-inner {
+    background: rgba(0, 210, 255, 0.1);
+}
+
+:host ::ng-deep .ant-picker-calendar-header {
+    background: transparent;
+    border-bottom-color: var(--border-color);
+}

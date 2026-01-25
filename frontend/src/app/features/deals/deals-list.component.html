@@ -1,0 +1,37 @@
+<div class="deals-container p-4">
+    <div class="mb-4">
+        <h2 class="text-white fw-bold">Negotiation Rooms</h2>
+        <p class="text-secondary">Track your active B2B deals and secure negotiations.</p>
+    </div>
+
+    <div *ngIf="isLoading()" class="text-center p-5">
+        <span class="text-white">Loading your deals...</span>
+    </div>
+
+    <div *ngIf="!isLoading() && deals().length === 0" class="text-center p-5 glass-card">
+        <h4 class="text-white">No active negotiations yet</h4>
+        <p class="text-secondary">Start a deal from the Discovery page to see it here.</p>
+        <button nz-button class="btn-primary-custom" [routerLink]="['/discovery']">Go to Discovery</button>
+    </div>
+
+    <div nz-row [nzGutter]="[24, 24]" *ngIf="!isLoading() && deals().length > 0">
+        <div nz-col [nzSpan]="24" *ngFor="let deal of deals()">
+            <nz-card class="glass-card deal-item-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h4 class="text-white mb-1">{{ deal.title }}</h4>
+                        <div class="mb-2">
+                            <nz-tag [nzColor]="getStatusColor(deal.status)">{{ deal.status }}</nz-tag>
+                            <span class="text-secondary small ms-2">Created: {{ deal.createdAt | date:'mediumDate'
+                                }}</span>
+                        </div>
+                        <p class="text-secondary mb-0">{{ deal.description }}</p>
+                    </div>
+                    <button nz-button class="btn-primary-custom" [routerLink]="['/deal', deal.id]">
+                        Enter Deal Room
+                    </button>
+                </div>
+            </nz-card>
+        </div>
+    </div>
+</div>

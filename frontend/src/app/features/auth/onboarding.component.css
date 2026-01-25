@@ -1,0 +1,25 @@
+.onboarding-container {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.steps-content {
+    min-height: 250px;
+}
+
+:host ::ng-deep .ant-steps-item-title {
+    color: #8b949e !important;
+}
+
+:host ::ng-deep .ant-steps-item-active .ant-steps-item-title {
+    color: #fff !important;
+}
+
+:host ::ng-deep .ant-upload.ant-upload-drag {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+:host ::ng-deep .ant-upload.ant-upload-drag:hover {
+    border-color: #00d2ff;
+}

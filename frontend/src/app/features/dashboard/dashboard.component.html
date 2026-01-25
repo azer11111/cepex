@@ -1,0 +1,54 @@
+<div class="dashboard-container p-4">
+    <div class="mb-4">
+        <h2 class="text-white fw-bold">Marketplace Overview</h2>
+        <p class="text-secondary">Dashboard for {{ role() }} - {{ stats()?.company?.name }}</p>
+    </div>
+
+    <div nz-row [nzGutter]="16" class="mb-4">
+        <div nz-col [nzSpan]="8">
+            <nz-card class="glass-card text-center">
+                <nz-statistic [nzValue]="stats()?.activeDeals" [nzTitle]="'Active Deals'"
+                    [nzValueStyle]="{ color: '#00d2ff' }"></nz-statistic>
+            </nz-card>
+        </div>
+        <div nz-col [nzSpan]="8">
+            <nz-card class="glass-card text-center">
+                <nz-statistic [nzValue]="stats()?.pendingMatches" [nzTitle]="'AI Matches Found'"
+                    [nzValueStyle]="{ color: '#10b981' }"></nz-statistic>
+            </nz-card>
+        </div>
+        <div nz-col [nzSpan]="8">
+            <nz-card class="glass-card text-center">
+                <nz-statistic [nzValue]="'Verified'" [nzTitle]="'Verification Status'"
+                    [nzValueStyle]="{ color: '#f59e0b' }"></nz-statistic>
+            </nz-card>
+        </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="16">
+            <nz-card class="glass-card" nzTitle="Recent Activity Feed">
+                <nz-timeline>
+                    <nz-timeline-item *ngFor="let event of stats()?.recentFeed" [nzColor]="'blue'">
+                        <span class="text-white">{{ event.user.firstName }} {{ event.user.lastName }}</span>:
+                        <span class="text-secondary small">{{ event.content }}</span>
+                        <div class="text-secondary extra-small">{{ event.createdAt | date:'short' }}</div>
+                    </nz-timeline-item>
+                </nz-timeline>
+            </nz-card>
+        </div>
+        <div nz-col [nzSpan]="8">
+            <nz-card class="glass-card" nzTitle="AI Insights">
+                <div class="p-3 bg-dark rounded mb-2 border border-secondary">
+                    <h5 class="text-white small fw-bold mb-1">High Probability Match</h5>
+                    <p class="text-secondary small mb-0">Partner in France showing interest in Mediterranean sectors.
+                    </p>
+                </div>
+                <div class="p-3 bg-dark rounded border border-secondary opacity-75">
+                    <h5 class="text-white small fw-bold mb-1">Supply Chain Alert</h5>
+                    <p class="text-secondary small mb-0">Logistic delays detected in Tunis-Marseille route.</p>
+                </div>
+            </nz-card>
+        </div>
+    </div>
+</div>

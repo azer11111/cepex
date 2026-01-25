@@ -1,0 +1,91 @@
+<div class="onboarding-container d-flex align-items-center justify-content-center">
+    <div class="glass-card p-4 p-md-5 w-100" style="max-width: 800px;">
+        <div class="text-center mb-5">
+            <h2 class="text-gradient fw-bold">Company Onboarding</h2>
+            <p class="text-secondary">Complete your profile to start trading.</p>
+        </div>
+
+        <nz-steps [nzCurrent]="current">
+            <nz-step nzTitle="Company Info"></nz-step>
+            <nz-step nzTitle="KYC Documents"></nz-step>
+            <nz-step nzTitle="Finalize"></nz-step>
+        </nz-steps>
+
+        <div class="steps-content mt-5">
+            <div *ngIf="current === 0">
+                <form nz-form [formGroup]="companyForm" nzLayout="vertical">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label nzRequired>Company Name</nz-form-label>
+                                <nz-form-control>
+                                    <input nz-input formControlName="name" placeholder="Acme Corp" />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label nzRequired>Tax ID / Registration Number</nz-form-label>
+                                <nz-form-control>
+                                    <input nz-input formControlName="taxId" placeholder="1234567-X" />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label nzRequired>Sector</nz-form-label>
+                                <nz-form-control>
+                                    <input nz-input formControlName="sector"
+                                        placeholder="Agriculture, Tech, Textile..." />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label nzRequired>Location</nz-form-label>
+                                <nz-form-control>
+                                    <input nz-input formControlName="location" placeholder="Tunis, Tunisia" />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div *ngIf="current === 1" class="text-center">
+                <p class="text-secondary mb-4">Please upload your business registration and identity documents.</p>
+                <nz-upload nzType="drag" [nzMultiple]="true" [nzLimit]="3">
+                    <p class="ant-upload-drag-icon">
+                        <i nz-icon nzType="inbox"></i>
+                    </p>
+                    <p class="ant-upload-text text-white">Click or drag file to this area to upload</p>
+                    <p class="ant-upload-hint text-secondary">
+                        Support for a single or bulk upload. Strictly prohibit from uploading company data or other band
+                        files
+                    </p>
+                </nz-upload>
+            </div>
+
+            <div *ngIf="current === 2" class="text-center">
+                <h3 class="text-white">Ready to Submit?</h3>
+                <p class="text-secondary">Our AI and CEPEX agents will verify your documents shortly.</p>
+            </div>
+        </div>
+
+        <div class="steps-action mt-5 d-flex justify-content-between">
+            <button nz-button nzType="default" (click)="pre()" *ngIf="current > 0">
+                <span>Previous</span>
+            </button>
+            <button nz-button nzType="primary" class="btn-primary-custom" (click)="next()" *ngIf="current < 2"
+                [disabled]="current === 0 && !companyForm.valid">
+                <span>Next</span>
+            </button>
+            <button nz-button nzType="primary" class="btn-primary-custom" (click)="done()" *ngIf="current === 2"
+                [nzLoading]="isLoading">
+                <span>Submit for Verification</span>
+            </button>
+        </div>
+    </div>
+</div>

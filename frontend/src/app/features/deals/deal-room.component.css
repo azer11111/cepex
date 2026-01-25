@@ -1,0 +1,39 @@
+.deal-room-container {
+    height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 400px;
+}
+
+.status-negotiating {
+    background: rgba(0, 210, 255, 0.2);
+    color: #00d2ff;
+}
+
+.own-message {
+    text-align: right;
+}
+
+.send-btn {
+    background: var(--accent-color);
+    border: none;
+}
+
+:host ::ng-deep .ant-card-head {
+    border-bottom-color: var(--border-color);
+    color: #fff;
+}
+
+:host ::ng-deep .ant-comment-content-author-name>* {
+    color: var(--text-secondary);
+}

@@ -1,0 +1,17 @@
+.dashboard-container {
+    min-height: calc(100vh - 64px);
+}
+
+.extra-small {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+:host ::ng-deep .ant-statistic-title {
+    color: var(--text-secondary);
+}
+
+:host ::ng-deep .ant-card-head {
+    border-bottom: 1px solid var(--border-color);
+    color: #fff;
+}

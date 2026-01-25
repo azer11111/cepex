@@ -1,0 +1,42 @@
+<div class="login-container d-flex align-items-center justify-content-center">
+  <div class="glass-card p-4 p-md-5 w-100" style="max-width: 450px;">
+    <div class="text-center mb-4">
+      <h2 class="text-gradient fw-bold">CEPEX Marketplace</h2>
+      <p class="text-secondary">Welcome back. Please sign in to your account.</p>
+    </div>
+
+    <form nz-form [formGroup]="loginForm" (ngSubmit)="submitForm()">
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Please input your email!">
+          <nz-input-group nzPrefixIcon="user">
+            <input type="email" nz-input formControlName="email" placeholder="Email" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Please input your Password!">
+          <nz-input-group nzPrefixIcon="lock">
+            <input type="password" nz-input formControlName="password" placeholder="Password" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <label nz-checkbox formControlName="remember">
+          <span class="text-secondary">Remember me</span>
+        </label>
+        <a class="login-form-forgot text-info" style="cursor: pointer;">Forgot password</a>
+      </div>
+
+      <button nz-button class="w-100 btn-primary-custom" [nzLoading]="isLoading" [disabled]="!loginForm.valid">
+        Log in
+      </button>
+
+      <div class="text-center mt-4">
+        <span class="text-secondary">Don't have an account? </span>
+        <a [routerLink]="['/register']" class="text-info">Register now!</a>
+      </div>
+    </form>
+  </div>
+</div>

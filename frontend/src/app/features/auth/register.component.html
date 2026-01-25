@@ -1,0 +1,62 @@
+<div class="register-container d-flex align-items-center justify-content-center">
+    <div class="glass-card p-4 p-md-5 w-100" style="max-width: 550px;">
+        <div class="text-center mb-4">
+            <h2 class="text-gradient fw-bold">Create Account</h2>
+            <p class="text-secondary">Join the CEPEX B2B Marketplace.</p>
+        </div>
+
+        <form nz-form [formGroup]="registerForm" (ngSubmit)="submitForm()" nzLayout="vertical">
+            <div class="row">
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzRequired>First Name</nz-form-label>
+                        <nz-form-control nzErrorTip="Required">
+                            <input nz-input formControlName="firstName" placeholder="John" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label nzRequired>Last Name</nz-form-label>
+                        <nz-form-control nzErrorTip="Required">
+                            <input nz-input formControlName="lastName" placeholder="Doe" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <nz-form-item>
+                <nz-form-label nzRequired>Email</nz-form-label>
+                <nz-form-control nzErrorTip="Please input a valid email!">
+                    <input nz-input formControlName="email" placeholder="john.doe@example.com" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label nzRequired>Password</nz-form-label>
+                <nz-form-control nzErrorTip="Minimum 8 characters required!">
+                    <input type="password" nz-input formControlName="password" placeholder="********" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label nzRequired>I am an</nz-form-label>
+                <nz-form-control>
+                    <nz-select formControlName="role">
+                        <nz-option *ngFor="let r of roles" [nzLabel]="r.label" [nzValue]="r.value"></nz-option>
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+
+            <button nz-button class="w-100 btn-primary-custom mt-2" [nzLoading]="isLoading"
+                [disabled]="!registerForm.valid">
+                Create Account
+            </button>
+
+            <div class="text-center mt-4">
+                <span class="text-secondary">Already have an account? </span>
+                <a [routerLink]="['/login']" class="text-info">Login here</a>
+            </div>
+        </form>
+    </div>
+</div>

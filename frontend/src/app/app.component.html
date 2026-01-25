@@ -1,0 +1,57 @@
+<div class="app-container">
+    <!-- Authenticated Layout -->
+    <nz-layout class="app-layout" *ngIf="isAuthenticated()">
+        <nz-header class="glass-header d-flex justify-content-between align-items-center px-4">
+            <div class="logo d-flex align-items-center">
+                <h3 class="text-gradient fw-bold mb-0">CEPEX</h3>
+            </div>
+
+            <ul nz-menu nzMode="horizontal" class="glass-menu flex-grow-1 mx-4">
+                <li nz-menu-item nzMatchRouter>
+                    <a [routerLink]="['/dashboard']">Dashboard</a>
+                </li>
+                <li nz-menu-item nzMatchRouter>
+                    <a [routerLink]="['/discovery']">Discovery</a>
+                </li>
+                <li nz-menu-item nzMatchRouter>
+                    <a [routerLink]="['/deals']">My Deals</a>
+                </li>
+                <li nz-menu-item nzMatchRouter>
+                    <a [routerLink]="['/calendar']">Calendar</a>
+                </li>
+                <li nz-menu-item nzMatchRouter>
+                    <a [routerLink]="['/feed']">Social Feed</a>
+                </li>
+            </ul>
+
+            <div class="user-profile">
+                <a nz-dropdown [nzDropdownMenu]="menu">
+                    <nz-avatar nzIcon="user"
+                        [nzSrc]="'https://api.dicebear.com/7.x/initials/svg?seed=' + currentUser()?.firstName"></nz-avatar>
+                    <span class="ms-2 text-white d-none d-md-inline">{{ currentUser()?.firstName }}</span>
+                </a>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                    <ul nz-menu>
+                        <li nz-menu-item>Profile</li>
+                        <li nz-menu-item>Settings</li>
+                        <li nz-divider></li>
+                        <li nz-menu-item (click)="logout()">Logout</li>
+                    </ul>
+                </nz-dropdown-menu>
+            </div>
+        </nz-header>
+
+        <nz-content class="app-content">
+            <router-outlet></router-outlet>
+        </nz-content>
+
+        <nz-footer class="text-center text-secondary small py-3 border-top border-secondary opacity-50">
+            CEPEX Marketplace ©2026 - National Digital Strategy Infrastructure
+        </nz-footer>
+    </nz-layout>
+
+    <!-- Guest Layout -->
+    <div class="auth-layout" *ngIf="!isAuthenticated()">
+        <router-outlet></router-outlet>
+    </div>
+</div>

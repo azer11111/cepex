@@ -1,0 +1,22 @@
+.feed-container {
+    min-height: calc(100vh - 64px);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feed-item-card {
+    text-align: left;
+}
+
+:host ::ng-deep .ant-timeline-item-tail {
+    border-left: 2px solid var(--border-color);
+}
+
+:host ::ng-deep .ant-timeline-item-head {
+    background: var(--accent-color);
+}
+
+:host ::ng-deep .ant-card-head-title {
+    color: #fff;
+    font-weight: 600;
+}

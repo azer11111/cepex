@@ -5,7 +5,7 @@ import { lastValueFrom } from 'rxjs';
 
 @Injectable()
 export class MatchmakingService {
-    private aiServiceUrl = 'http://localhost:8000';
+    private aiServiceUrl = process.env.AI_SERVICE_URL || 'http://localhost:8000';
     private readonly logger = new Logger(MatchmakingService.name);
 
     constructor(
@@ -41,13 +41,41 @@ export class MatchmakingService {
             }
         });
 
-        const candidateData = candidates.map(c => ({
-            id: c.id,
-            name: c.name,
-            sector: c.sector,
-            location: c.location,
-            type: candidateType
-        }));
+        // Get past deals count and verification status for each candidate
+        const candidatesWithStats = await Promise.all(
+            candidates.map(async (c) => {
+                const pastDealsCount = await this.prisma.deal.count({
+                    where: {
+                        OR: [
+                            { companyId: c.id },
+                            { participants: { some: { user: { companyId: c.id } } } }
+                        ],
+                        status: { in: ['COMPLETED'] }
+                    }
+                });
+                
+                return {
+                    id: c.id,
+                    name: c.name,
+                    sector: c.sector,
+                    location: c.location,
+                    type: candidateType,
+                    verificationStatus: c.verificationStatus,
+                    pastDealsCount
+                };
+            })
+        );
+
+        // Get target company's past deals count
+        const targetPastDeals = await this.prisma.deal.count({
+            where: {
+                OR: [
+                    { companyId: targetCompany.id },
+                    { participants: { some: { user: { companyId: targetCompany.id } } } }
+                ],
+                status: { in: ['COMPLETED'] }
+            }
+        });
 
         const response = await lastValueFrom(
             this.httpService.post(`${this.aiServiceUrl}/match`, {
@@ -56,9 +84,11 @@ export class MatchmakingService {
                     name: targetCompany.name,
                     sector: targetCompany.sector,
                     location: targetCompany.location,
-                    type: targetType
+                    type: targetType,
+                    verificationStatus: targetCompany.verificationStatus,
+                    pastDealsCount: targetPastDeals
                 },
-                candidates: candidateData
+                candidates: candidatesWithStats
             })
         );
 

@@ -25,7 +25,45 @@ export class DealsService {
             throw new Error('Partner company not found');
         }
 
-        // Create the deal
+        // Check if deal already exists between these companies
+        const existingDeal = await this.prisma.deal.findFirst({
+            where: {
+                OR: [
+                    {
+                        companyId: initiator.companyId,
+                        participants: {
+                            some: {
+                                user: { companyId: partnerCompanyId }
+                            }
+                        }
+                    },
+                    {
+                        companyId: partnerCompanyId,
+                        participants: {
+                            some: {
+                                user: { companyId: initiator.companyId }
+                            }
+                        }
+                    }
+                ],
+                status: { in: ['OPEN', 'NEGOTIATING'] }
+            }
+        });
+
+        if (existingDeal) {
+            throw new Error('A deal already exists between these companies');
+        }
+
+        // Get all users from partner company
+        const partnerUsers = await this.prisma.user.findMany({
+            where: { companyId: partnerCompanyId }
+        });
+
+        if (partnerUsers.length === 0) {
+            throw new Error('Partner company has no users');
+        }
+
+        // Create the deal with both companies' users as participants
         const deal = await this.prisma.deal.create({
             data: {
                 title,
@@ -34,10 +72,21 @@ export class DealsService {
                 participants: {
                     create: [
                         { userId: initiatorId },
+                        // Add all partner company users
+                        ...partnerUsers.map(user => ({ userId: user.id }))
                     ]
                 },
                 rooms: {
                     create: {} // Create a negotiation room automatically
+                }
+            },
+            include: {
+                participants: {
+                    include: {
+                        user: {
+                            select: { id: true, email: true, firstName: true, lastName: true }
+                        }
+                    }
                 }
             }
         });

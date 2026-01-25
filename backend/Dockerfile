@@ -27,6 +27,9 @@ WORKDIR /app
 # Install wait-for-it script for DB readiness
 RUN apk add --no-cache bash
 
+# Create non-root user
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
 # Copy package files for production dependencies only
 COPY package*.json ./
 COPY prisma ./prisma/
@@ -40,8 +43,11 @@ RUN npx prisma generate
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist
 
-# Create storage directory
-RUN mkdir -p /app/storage
+# Create storage directory and set ownership
+RUN mkdir -p /app/storage && chown -R appuser:appgroup /app
+
+# Switch to non-root user
+USER appuser
 
 # Expose port
 EXPOSE 3000

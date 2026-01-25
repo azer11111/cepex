@@ -10,6 +10,7 @@ import { MeetingsModule } from './meetings/meetings.module';
 import { RealtimeModule } from './realtime/realtime.module';
 import { FeedModule } from './feed/feed.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { HealthController } from './health/health.controller';
 
 @Module({
     imports: [
@@ -25,7 +26,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
         FeedModule,
         DashboardModule,
     ],
-    controllers: [],
+    controllers: [HealthController],
     providers: [],
 })
 export class AppModule { }

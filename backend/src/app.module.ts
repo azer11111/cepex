@@ -1,0 +1,31 @@
+import { Module } from '@nestjs/common';
+import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { CompaniesModule } from './companies/companies.module';
+import { DocumentsModule } from './documents/documents.module';
+import { MatchmakingModule } from './matching/matching.module';
+import { DealsModule } from './deals/deals.module';
+import { MeetingsModule } from './meetings/meetings.module';
+import { RealtimeModule } from './realtime/realtime.module';
+import { FeedModule } from './feed/feed.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+
+@Module({
+    imports: [
+        PrismaModule,
+        AuthModule,
+        UsersModule,
+        CompaniesModule,
+        DocumentsModule,
+        MatchmakingModule,
+        DealsModule,
+        MeetingsModule,
+        RealtimeModule,
+        FeedModule,
+        DashboardModule,
+    ],
+    controllers: [],
+    providers: [],
+})
+export class AppModule { }

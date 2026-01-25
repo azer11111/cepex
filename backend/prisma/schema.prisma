@@ -1,0 +1,186 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CEPEX_AGENT
+  EXPORTER
+  IMPORTER
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  FLAGGED
+}
+
+enum DealStatus {
+  OPEN
+  NEGOTIATING
+  MEETING_SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id                String             @id @default(uuid())
+  email             String             @unique
+  password          String
+  firstName         String?
+  lastName          String?
+  role              Role               @default(IMPORTER)
+  verificationStatus VerificationStatus @default(PENDING)
+  companyId         String?
+  company           Company?           @relation(fields: [companyId], references: [id])
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  sessions          Session[]
+  deals             DealParticipant[]
+  votes             MeetingVote[]
+  feedEntries       DealFeed[]
+}
+
+model Company {
+  id               String             @id @default(uuid())
+  name             String
+  taxId            String             @unique
+  sector           String
+  location         String
+  verificationStatus VerificationStatus @default(PENDING)
+  blockchainHash   String?
+  deals            Deal[]             @relation("CompanyDeals")
+  users            User[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  matches          Match[]            @relation("CompanyMatches")
+  matchedTo        Match[]            @relation("MatchedCompany")
+  documents        Document[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Deal {
+  id           String            @id @default(uuid())
+  title        String
+  description  String?
+  status       DealStatus        @default(OPEN)
+  companyId    String
+  company      Company           @relation("CompanyDeals", fields: [companyId], references: [id])
+  participants DealParticipant[]
+  rooms        Room[]
+  meetings     MeetingProposal[]
+  feed         DealFeed[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model DealParticipant {
+  id     String @id @default(uuid())
+  dealId String
+  deal   Deal   @relation(fields: [dealId], references: [id])
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model Room {
+  id        String      @id @default(uuid())
+  dealId    String
+  deal      Deal        @relation(fields: [dealId], references: [id])
+  events    RoomEvent[]
+  createdAt DateTime    @default(now())
+}
+
+model RoomEvent {
+  id        String   @id @default(uuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id])
+  type      String
+  data      Json
+  createdAt DateTime @default(now())
+}
+
+model MeetingProposal {
+  id        String        @id @default(uuid())
+  dealId    String
+  deal      Deal          @relation(fields: [dealId], references: [id])
+  startTime DateTime
+  endTime   DateTime
+  status    String        @default("PENDING") // PENDING, ACCEPTED, REJECTED
+  votes     MeetingVote[]
+  createdAt DateTime      @default(now())
+}
+
+model MeetingVote {
+  id         String          @id @default(uuid())
+  proposalId String
+  proposal   MeetingProposal @relation(fields: [proposalId], references: [id])
+  userId     String
+  user       User            @relation(fields: [userId], references: [id])
+  vote       Boolean
+  createdAt  DateTime        @default(now())
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id])
+  type        String
+  url         String
+  ocrResults  Json?
+  isVerified  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Match {
+  id               String   @id @default(uuid())
+  companyId        String
+  company          Company  @relation("CompanyMatches", fields: [companyId], references: [id])
+  matchedCompanyId String
+  matchedCompany   Company  @relation("MatchedCompany", fields: [matchedCompanyId], references: [id])
+  score            Float
+  status           String   @default("PENDING")
+  createdAt        DateTime @default(now())
+
+  @@index([companyId, score(sort: Desc)])
+}
+
+model DealFeed {
+  id        String   @id @default(uuid())
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id])
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  content   String
+  type      String   @default("MESSAGE") // MESSAGE, SYSTEM, JUSTIFICATION
+  createdAt DateTime @default(now())
+
+  @@index([dealId, createdAt(sort: Desc)])
+}
+
+model AuditLog {
+  id             String   @id @default(uuid())
+  action         String
+  entityId       String
+  entityType     String
+  userId         String?
+  details        Json?
+  blockchainHash String?
+  createdAt      DateTime @default(now())
+}

@@ -1,7 +1,8 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { AuthService } from './auth.service';
+import { CallSignal } from './webrtc.service';
 
 @Injectable({
     providedIn: 'root'
@@ -9,6 +10,11 @@ import { AuthService } from './auth.service';
 export class RealtimeService {
     private socket: Socket | null = null;
     private url = 'http://localhost:3000';
+    private messageSubject = new Subject<any>();
+    private notificationSubject = new Subject<any>();
+    private webrtcSignalSubject = new Subject<CallSignal>();
+
+    isConnected = false;
 
     constructor(private authService: AuthService) {
         this.initializeSocket();
@@ -31,10 +37,12 @@ export class RealtimeService {
 
         this.socket.on('connect', () => {
             console.log('Socket.IO connected');
+            this.isConnected = true;
         });
 
         this.socket.on('disconnect', () => {
             console.log('Socket.IO disconnected');
+            this.isConnected = false;
         });
 
         this.socket.on('error', (error) => {
@@ -43,6 +51,21 @@ export class RealtimeService {
 
         this.socket.on('joined', (data) => {
             console.log('Joined deal room:', data);
+        });
+
+        // Listen for new messages
+        this.socket.on('newMessage', (message) => {
+            this.messageSubject.next(message);
+        });
+
+        // Listen for notifications
+        this.socket.on('notification', (notification) => {
+            this.notificationSubject.next(notification);
+        });
+
+        // Listen for WebRTC signals
+        this.socket.on('webrtc-signal', (signal: CallSignal) => {
+            this.webrtcSignalSubject.next(signal);
         });
     }
 
@@ -70,18 +93,18 @@ export class RealtimeService {
         this.socket.emit('sendMessage', { dealId, text });
     }
 
+    sendWebRTCSignal(signal: CallSignal): void {
+        if (this.socket?.connected) {
+            this.socket.emit('webrtc-signal', signal);
+        }
+    }
+
     listenToMessages(): Observable<any> {
-        return new Observable(observer => {
-            if (!this.socket) {
-                observer.error('Socket not initialized');
-                return;
-            }
-            this.socket.on('newMessage', (data) => observer.next(data));
-            
-            return () => {
-                this.socket?.off('newMessage');
-            };
-        });
+        return this.messageSubject.asObservable();
+    }
+
+    listenToWebRTCSignals(): Observable<CallSignal> {
+        return this.webrtcSignalSubject.asObservable();
     }
 
     listenToNotifications(userId: string): Observable<any> {

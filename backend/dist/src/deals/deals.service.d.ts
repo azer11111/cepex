@@ -3,6 +3,19 @@ export declare class DealsService {
     private prisma;
     constructor(prisma: PrismaService);
     createDeal(initiatorId: string, partnerCompanyId: string, title: string): Promise<{
+        participants: ({
+            user: {
+                id: string;
+                email: string;
+                firstName: string;
+                lastName: string;
+            };
+        } & {
+            id: string;
+            dealId: string;
+            userId: string;
+        })[];
+    } & {
         id: string;
         title: string;
         description: string | null;

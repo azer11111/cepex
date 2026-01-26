@@ -4,8 +4,9 @@ WORKDIR /app
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
+    libmupdf-dev \
     libsm6 \
     libxext6 \
     libxrender-dev \
@@ -25,6 +26,9 @@ COPY . .
 
 # Set ownership of application directory
 RUN chown -R appuser:appuser /app
+
+# Ensure EasyOCR can create its model directory
+RUN mkdir -p /home/appuser/.EasyOCR/model && chown -R appuser:appuser /home/appuser
 
 # Switch to non-root user
 USER appuser

@@ -19,7 +19,7 @@ let MatchmakingService = MatchmakingService_1 = class MatchmakingService {
     constructor(httpService, prisma) {
         this.httpService = httpService;
         this.prisma = prisma;
-        this.aiServiceUrl = 'http://localhost:8000';
+        this.aiServiceUrl = process.env.AI_SERVICE_URL || 'http://localhost:8000';
         this.logger = new common_1.Logger(MatchmakingService_1.name);
     }
     async generateMatchesForCompany(companyId) {
@@ -45,22 +45,68 @@ let MatchmakingService = MatchmakingService_1 = class MatchmakingService {
                 users: { select: { role: true } }
             }
         });
-        const candidateData = candidates.map(c => ({
+        const candidateIds = candidates.map(c => c.id);
+        const allCompletedDeals = await this.prisma.deal.findMany({
+            where: {
+                status: 'COMPLETED',
+                OR: [
+                    { companyId: { in: candidateIds } },
+                    { participants: { some: { user: { companyId: { in: candidateIds } } } } }
+                ]
+            },
+            select: {
+                companyId: true,
+                participants: {
+                    select: {
+                        user: {
+                            select: { companyId: true }
+                        }
+                    }
+                }
+            }
+        });
+        const dealsCountMap = new Map();
+        candidateIds.forEach(id => dealsCountMap.set(id, 0));
+        allCompletedDeals.forEach(deal => {
+            if (deal.companyId && dealsCountMap.has(deal.companyId)) {
+                dealsCountMap.set(deal.companyId, (dealsCountMap.get(deal.companyId) || 0) + 1);
+            }
+            deal.participants.forEach(p => {
+                const companyId = p.user?.companyId;
+                if (companyId && dealsCountMap.has(companyId)) {
+                    dealsCountMap.set(companyId, (dealsCountMap.get(companyId) || 0) + 1);
+                }
+            });
+        });
+        const candidatesWithStats = candidates.map(c => ({
             id: c.id,
             name: c.name,
             sector: c.sector,
             location: c.location,
-            type: candidateType
+            type: candidateType,
+            verificationStatus: c.verificationStatus,
+            pastDealsCount: dealsCountMap.get(c.id) || 0
         }));
+        const targetPastDeals = await this.prisma.deal.count({
+            where: {
+                OR: [
+                    { companyId: targetCompany.id },
+                    { participants: { some: { user: { companyId: targetCompany.id } } } }
+                ],
+                status: { in: ['COMPLETED'] }
+            }
+        });
         const response = await (0, rxjs_1.lastValueFrom)(this.httpService.post(`${this.aiServiceUrl}/match`, {
             target_company: {
                 id: targetCompany.id,
                 name: targetCompany.name,
                 sector: targetCompany.sector,
                 location: targetCompany.location,
-                type: targetType
+                type: targetType,
+                verificationStatus: targetCompany.verificationStatus,
+                pastDealsCount: targetPastDeals
             },
-            candidates: candidateData
+            candidates: candidatesWithStats
         }));
         const matches = response.data.matches;
         for (const match of matches) {

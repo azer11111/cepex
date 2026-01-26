@@ -37,11 +37,16 @@ export class GlobalExceptionFilter implements ExceptionFilter {
             error = exception.name;
         }
 
-        // Log the error
-        this.logger.error(
-            `${request.method} ${request.url} - ${status} - ${message}`,
-            exception instanceof Error ? exception.stack : undefined,
-        );
+        const logMessage = `${request.method} ${request.url} - ${status} - ${message}`;
+
+        if (status >= 500) {
+            this.logger.error(
+                logMessage,
+                exception instanceof Error ? exception.stack : undefined,
+            );
+        } else {
+            this.logger.warn(logMessage);
+        }
 
         // Don't expose internal errors in production
         const isDevelopment = process.env.NODE_ENV !== 'production';

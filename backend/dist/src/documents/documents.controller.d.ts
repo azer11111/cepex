@@ -11,4 +11,9 @@ export declare class DocumentsController {
         isVerified: boolean;
         createdAt: Date;
     }>;
+    startOcrJob(file: Express.Multer.File, companyId: string): Promise<{
+        jobId: `${string}-${string}-${string}-${string}-${string}`;
+        token: `${string}-${string}-${string}-${string}-${string}`;
+    }>;
+    streamOcrJobEvents(jobId: string, token: string): Promise<import("rxjs").Observable<import("@nestjs/common").MessageEvent>>;
 }

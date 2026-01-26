@@ -7,9 +7,15 @@
                     {{ dealRoom()?.deal?.status }}
                 </span>
             </div>
-            <button nz-button class="btn-primary-custom">
-                Schedule Meeting
-            </button>
+            <div class="d-flex gap-2">
+                <button nz-button nzType="primary" (click)="openVideoCall()">
+                    <span nz-icon nzType="video-camera"></span>
+                    Start Video Call
+                </button>
+                <button nz-button class="btn-primary-custom">
+                    Schedule Meeting
+                </button>
+            </div>
         </div>
     </nz-card>
 
@@ -76,4 +82,96 @@
             </nz-card>
         </div>
     </div>
+
+    <!-- Video Call Modal -->
+    <nz-modal 
+        [nzVisible]="isVideoModalVisible()" 
+        (nzVisibleChange)="isVideoModalVisible.set($event)" 
+        nzTitle="Video Call" 
+        (nzOnCancel)="closeVideoCall()"
+        [nzWidth]="900"
+        [nzFooter]="null">
+        
+        <div class="video-call-container">
+            <!-- Video Grid -->
+            <div class="video-grid mb-3">
+                <!-- Local Video -->
+                <div class="video-wrapper">
+                    <video 
+                        #localVideo
+                        class="video-element local-video"
+                        [muted]="true"
+                        [autoplay]="true"
+                        [playsInline]="true">
+                    </video>
+                    <div class="video-label">You</div>
+                    <div class="video-controls">
+                        <button 
+                            nz-button 
+                            nzType="text" 
+                            (click)="toggleAudio()"
+                            nz-tooltip="isAudioEnabled ? 'Mute' : 'Unmute'">
+                            <span nz-icon nzType="audio" *ngIf="isAudioEnabled; else mutedIcon"></span>
+                            <ng-template #mutedIcon><span nz-icon nzType="audio-muted"></span></ng-template>
+                        </button>
+                        <button 
+                            nz-button 
+                            nzType="text" 
+                            (click)="toggleVideo()"
+                            nz-tooltip="isVideoEnabled ? 'Turn off camera' : 'Turn on camera'">
+                            <span nz-icon nzType="video-camera" *ngIf="isVideoEnabled; else videoOffIcon"></span>
+                            <ng-template #videoOffIcon><span nz-icon nzType="video-camera-off"></span></ng-template>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remote Video -->
+                <div class="video-wrapper" *ngIf="remoteStream">
+                    <video 
+                        #remoteVideo
+                        class="video-element remote-video"
+                        [autoplay]="true"
+                        [playsInline]="true">
+                    </video>
+                    <div class="video-label">Remote Participant</div>
+                </div>
+
+                <!-- Waiting for remote participant -->
+                <div class="video-wrapper waiting-placeholder" *ngIf="!remoteStream && isCallActive">
+                    <div class="waiting-content">
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        <p>Waiting for participant to join...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call Controls -->
+            <div class="call-controls">
+                <div class="participants-list">
+                    <nz-select 
+                        nzPlaceHolder="Select participant to call"
+                        (nzOnChange)="startCall($event)"
+                        [nzDisabled]="isCallActive">
+                        <nz-option 
+                            *ngFor="let p of dealRoom()?.deal?.participants" 
+                            [nzValue]="p.user.id"
+                            [nzLabel]="p.user.firstName + ' ' + p.user.lastName">
+                        </nz-option>
+                    </nz-select>
+                </div>
+                
+                <div class="call-actions">
+                    <button 
+                        nz-button 
+                        nzType="primary" 
+                        nzDanger
+                        (click)="closeVideoCall()"
+                        [nzLoading]="isCallActive">
+                        <span nz-icon nzType="phone"></span>
+                        End Call
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nz-modal>
 </div>

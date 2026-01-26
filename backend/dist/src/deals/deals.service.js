@@ -31,6 +31,38 @@ let DealsService = class DealsService {
         if (!partner) {
             throw new Error('Partner company not found');
         }
+        const existingDeal = await this.prisma.deal.findFirst({
+            where: {
+                OR: [
+                    {
+                        companyId: initiator.companyId,
+                        participants: {
+                            some: {
+                                user: { companyId: partnerCompanyId }
+                            }
+                        }
+                    },
+                    {
+                        companyId: partnerCompanyId,
+                        participants: {
+                            some: {
+                                user: { companyId: initiator.companyId }
+                            }
+                        }
+                    }
+                ],
+                status: { in: ['OPEN', 'NEGOTIATING'] }
+            }
+        });
+        if (existingDeal) {
+            throw new Error('A deal already exists between these companies');
+        }
+        const partnerUsers = await this.prisma.user.findMany({
+            where: { companyId: partnerCompanyId }
+        });
+        if (partnerUsers.length === 0) {
+            throw new Error('Partner company has no users');
+        }
         const deal = await this.prisma.deal.create({
             data: {
                 title,
@@ -39,10 +71,20 @@ let DealsService = class DealsService {
                 participants: {
                     create: [
                         { userId: initiatorId },
+                        ...partnerUsers.map(user => ({ userId: user.id }))
                     ]
                 },
                 rooms: {
                     create: {}
+                }
+            },
+            include: {
+                participants: {
+                    include: {
+                        user: {
+                            select: { id: true, email: true, firstName: true, lastName: true }
+                        }
+                    }
                 }
             }
         });

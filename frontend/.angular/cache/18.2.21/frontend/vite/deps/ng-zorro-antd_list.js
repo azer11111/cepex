@@ -1,43 +1,43 @@
 import {
+  NzSpinComponent,
+  NzSpinModule
+} from "./chunk-RLFPCOQV.js";
+import {
   NzColDirective,
   NzGridModule,
   NzRowDirective
-} from "./chunk-VBG55PKL.js";
-import {
-  NzDestroyService
-} from "./chunk-CG7KJMKP.js";
-import "./chunk-5CZIROUZ.js";
-import {
-  NzEmbedEmptyComponent,
-  NzEmptyModule
-} from "./chunk-4VDIZILV.js";
-import "./chunk-A2P5D4SW.js";
-import "./chunk-OD6COUYK.js";
-import "./chunk-HGNK6TKQ.js";
+} from "./chunk-RHBGNXI6.js";
 import {
   NzAvatarComponent,
   NzAvatarModule
-} from "./chunk-AJMQBRQ2.js";
+} from "./chunk-M6AEQRWF.js";
+import {
+  NzDestroyService
+} from "./chunk-4EPMGLW7.js";
+import {
+  NzEmbedEmptyComponent,
+  NzEmptyModule
+} from "./chunk-H4JRCX2Z.js";
+import "./chunk-JT2TEDYM.js";
+import "./chunk-BJCNJVJJ.js";
+import "./chunk-N42GGVHI.js";
 import {
   NzOutletModule,
   NzStringTemplateOutletDirective
-} from "./chunk-HWCTMFH2.js";
-import "./chunk-PNUECZ7P.js";
-import "./chunk-O5YNWB4S.js";
-import "./chunk-BQ76GOFF.js";
+} from "./chunk-SV5QXOIR.js";
 import {
   Directionality
-} from "./chunk-G7IHCAY6.js";
-import {
-  NzConfigService,
-  WithConfig
-} from "./chunk-JYBTLCFY.js";
-import "./chunk-XI4MR4YW.js";
-import "./chunk-WYTPSNDP.js";
-import "./chunk-PGR3QVNY.js";
+} from "./chunk-6H7GDN4O.js";
+import "./chunk-XHEYBINH.js";
+import "./chunk-JKLXCAF6.js";
+import "./chunk-BQ76GOFF.js";
+import "./chunk-FAQQCBDF.js";
+import "./chunk-42QVGJHM.js";
+import "./chunk-33TPYRXY.js";
+import "./chunk-VYLTASIU.js";
 import {
   NgTemplateOutlet
-} from "./chunk-4AURWUPA.js";
+} from "./chunk-NMJRWWCB.js";
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -53,7 +53,6 @@ import {
   ViewChild,
   ViewEncapsulation$1,
   booleanAttribute,
-  numberAttribute,
   setClassMetadata,
   ɵɵInputTransformsFeature,
   ɵɵNgOnChangesFeature,
@@ -91,287 +90,24 @@ import {
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵviewQuery
-} from "./chunk-QBCEYOXO.js";
+} from "./chunk-J6IAX5CB.js";
+import {
+  defer,
+  merge
+} from "./chunk-IC62NIWK.js";
+import "./chunk-ISM5WLAM.js";
 import {
   BehaviorSubject,
-  ReplaySubject,
   Subject,
-  __decorate,
-  debounce,
-  defer,
-  distinctUntilChanged,
-  merge,
   mergeMap,
   of,
   startWith,
-  switchMap,
-  takeUntil,
-  timer
-} from "./chunk-J7TLHBE7.js";
-
-// node_modules/ng-zorro-antd/fesm2022/ng-zorro-antd-spin.mjs
-var _c0 = ["*"];
-function NzSpinComponent_ng_template_0_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "span", 2);
-    ɵɵelement(1, "i", 3)(2, "i", 3)(3, "i", 3)(4, "i", 3);
-    ɵɵelementEnd();
-  }
-}
-function NzSpinComponent_Conditional_2_ng_template_2_Template(rf, ctx) {
-}
-function NzSpinComponent_Conditional_2_Conditional_3_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "div", 6);
-    ɵɵtext(1);
-    ɵɵelementEnd();
-  }
-  if (rf & 2) {
-    const ctx_r0 = ɵɵnextContext(2);
-    ɵɵadvance();
-    ɵɵtextInterpolate(ctx_r0.nzTip);
-  }
-}
-function NzSpinComponent_Conditional_2_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "div")(1, "div", 4);
-    ɵɵtemplate(2, NzSpinComponent_Conditional_2_ng_template_2_Template, 0, 0, "ng-template", 5)(3, NzSpinComponent_Conditional_2_Conditional_3_Template, 2, 1, "div", 6);
-    ɵɵelementEnd()();
-  }
-  if (rf & 2) {
-    const ctx_r0 = ɵɵnextContext();
-    const defaultTemplate_r2 = ɵɵreference(1);
-    ɵɵadvance();
-    ɵɵclassProp("ant-spin-rtl", ctx_r0.dir === "rtl")("ant-spin-spinning", ctx_r0.isLoading)("ant-spin-lg", ctx_r0.nzSize === "large")("ant-spin-sm", ctx_r0.nzSize === "small")("ant-spin-show-text", ctx_r0.nzTip);
-    ɵɵadvance();
-    ɵɵproperty("ngTemplateOutlet", ctx_r0.nzIndicator || defaultTemplate_r2);
-    ɵɵadvance();
-    ɵɵconditional(ctx_r0.nzTip ? 3 : -1);
-  }
-}
-function NzSpinComponent_Conditional_3_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "div", 7);
-    ɵɵprojection(1);
-    ɵɵelementEnd();
-  }
-  if (rf & 2) {
-    const ctx_r0 = ɵɵnextContext();
-    ɵɵclassProp("ant-spin-blur", ctx_r0.isLoading);
-  }
-}
-var NZ_CONFIG_MODULE_NAME = "spin";
-var NzSpinComponent = class _NzSpinComponent {
-  constructor(nzConfigService, cdr, directionality) {
-    this.nzConfigService = nzConfigService;
-    this.cdr = cdr;
-    this.directionality = directionality;
-    this._nzModuleName = NZ_CONFIG_MODULE_NAME;
-    this.nzIndicator = null;
-    this.nzSize = "default";
-    this.nzTip = null;
-    this.nzDelay = 0;
-    this.nzSimple = false;
-    this.nzSpinning = true;
-    this.destroy$ = new Subject();
-    this.spinning$ = new BehaviorSubject(this.nzSpinning);
-    this.delay$ = new ReplaySubject(1);
-    this.isLoading = false;
-    this.dir = "ltr";
-  }
-  ngOnInit() {
-    const loading$ = this.delay$.pipe(startWith(this.nzDelay), distinctUntilChanged(), switchMap((delay) => {
-      if (delay === 0) {
-        return this.spinning$;
-      }
-      return this.spinning$.pipe(debounce((spinning) => timer(spinning ? delay : 0)));
-    }), takeUntil(this.destroy$));
-    loading$.subscribe((loading) => {
-      this.isLoading = loading;
-      this.cdr.markForCheck();
-    });
-    this.nzConfigService.getConfigChangeEventForComponent(NZ_CONFIG_MODULE_NAME).pipe(takeUntil(this.destroy$)).subscribe(() => this.cdr.markForCheck());
-    this.directionality.change?.pipe(takeUntil(this.destroy$)).subscribe((direction) => {
-      this.dir = direction;
-      this.cdr.detectChanges();
-    });
-    this.dir = this.directionality.value;
-  }
-  ngOnChanges(changes) {
-    const {
-      nzSpinning,
-      nzDelay
-    } = changes;
-    if (nzSpinning) {
-      this.spinning$.next(this.nzSpinning);
-    }
-    if (nzDelay) {
-      this.delay$.next(this.nzDelay);
-    }
-  }
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-  static {
-    this.ɵfac = function NzSpinComponent_Factory(__ngFactoryType__) {
-      return new (__ngFactoryType__ || _NzSpinComponent)(ɵɵdirectiveInject(NzConfigService), ɵɵdirectiveInject(ChangeDetectorRef), ɵɵdirectiveInject(Directionality));
-    };
-  }
-  static {
-    this.ɵcmp = ɵɵdefineComponent({
-      type: _NzSpinComponent,
-      selectors: [["nz-spin"]],
-      hostVars: 2,
-      hostBindings: function NzSpinComponent_HostBindings(rf, ctx) {
-        if (rf & 2) {
-          ɵɵclassProp("ant-spin-nested-loading", !ctx.nzSimple);
-        }
-      },
-      inputs: {
-        nzIndicator: "nzIndicator",
-        nzSize: "nzSize",
-        nzTip: "nzTip",
-        nzDelay: [2, "nzDelay", "nzDelay", numberAttribute],
-        nzSimple: [2, "nzSimple", "nzSimple", booleanAttribute],
-        nzSpinning: [2, "nzSpinning", "nzSpinning", booleanAttribute]
-      },
-      exportAs: ["nzSpin"],
-      standalone: true,
-      features: [ɵɵInputTransformsFeature, ɵɵNgOnChangesFeature, ɵɵStandaloneFeature],
-      ngContentSelectors: _c0,
-      decls: 4,
-      vars: 2,
-      consts: [["defaultTemplate", ""], [1, "ant-spin-container", 3, "ant-spin-blur"], [1, "ant-spin-dot", "ant-spin-dot-spin"], [1, "ant-spin-dot-item"], [1, "ant-spin"], [3, "ngTemplateOutlet"], [1, "ant-spin-text"], [1, "ant-spin-container"]],
-      template: function NzSpinComponent_Template(rf, ctx) {
-        if (rf & 1) {
-          ɵɵprojectionDef();
-          ɵɵtemplate(0, NzSpinComponent_ng_template_0_Template, 5, 0, "ng-template", null, 0, ɵɵtemplateRefExtractor)(2, NzSpinComponent_Conditional_2_Template, 4, 12, "div")(3, NzSpinComponent_Conditional_3_Template, 2, 2, "div", 1);
-        }
-        if (rf & 2) {
-          ɵɵadvance(2);
-          ɵɵconditional(ctx.isLoading ? 2 : -1);
-          ɵɵadvance();
-          ɵɵconditional(!ctx.nzSimple ? 3 : -1);
-        }
-      },
-      dependencies: [NgTemplateOutlet],
-      encapsulation: 2
-    });
-  }
-};
-__decorate([WithConfig()], NzSpinComponent.prototype, "nzIndicator", void 0);
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(NzSpinComponent, [{
-    type: Component,
-    args: [{
-      selector: "nz-spin",
-      exportAs: "nzSpin",
-      preserveWhitespaces: false,
-      encapsulation: ViewEncapsulation$1.None,
-      template: `
-    <ng-template #defaultTemplate>
-      <span class="ant-spin-dot ant-spin-dot-spin">
-        <i class="ant-spin-dot-item"></i>
-        <i class="ant-spin-dot-item"></i>
-        <i class="ant-spin-dot-item"></i>
-        <i class="ant-spin-dot-item"></i>
-      </span>
-    </ng-template>
-    @if (isLoading) {
-      <div>
-        <div
-          class="ant-spin"
-          [class.ant-spin-rtl]="dir === 'rtl'"
-          [class.ant-spin-spinning]="isLoading"
-          [class.ant-spin-lg]="nzSize === 'large'"
-          [class.ant-spin-sm]="nzSize === 'small'"
-          [class.ant-spin-show-text]="nzTip"
-        >
-          <ng-template [ngTemplateOutlet]="nzIndicator || defaultTemplate"></ng-template>
-          @if (nzTip) {
-            <div class="ant-spin-text">{{ nzTip }}</div>
-          }
-        </div>
-      </div>
-    }
-    @if (!nzSimple) {
-      <div class="ant-spin-container" [class.ant-spin-blur]="isLoading">
-        <ng-content></ng-content>
-      </div>
-    }
-  `,
-      host: {
-        "[class.ant-spin-nested-loading]": "!nzSimple"
-      },
-      imports: [NgTemplateOutlet],
-      standalone: true
-    }]
-  }], () => [{
-    type: NzConfigService
-  }, {
-    type: ChangeDetectorRef
-  }, {
-    type: Directionality
-  }], {
-    nzIndicator: [{
-      type: Input
-    }],
-    nzSize: [{
-      type: Input
-    }],
-    nzTip: [{
-      type: Input
-    }],
-    nzDelay: [{
-      type: Input,
-      args: [{
-        transform: numberAttribute
-      }]
-    }],
-    nzSimple: [{
-      type: Input,
-      args: [{
-        transform: booleanAttribute
-      }]
-    }],
-    nzSpinning: [{
-      type: Input,
-      args: [{
-        transform: booleanAttribute
-      }]
-    }]
-  });
-})();
-var NzSpinModule = class _NzSpinModule {
-  static {
-    this.ɵfac = function NzSpinModule_Factory(__ngFactoryType__) {
-      return new (__ngFactoryType__ || _NzSpinModule)();
-    };
-  }
-  static {
-    this.ɵmod = ɵɵdefineNgModule({
-      type: _NzSpinModule,
-      imports: [NzSpinComponent],
-      exports: [NzSpinComponent]
-    });
-  }
-  static {
-    this.ɵinj = ɵɵdefineInjector({});
-  }
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(NzSpinModule, [{
-    type: NgModule,
-    args: [{
-      imports: [NzSpinComponent],
-      exports: [NzSpinComponent]
-    }]
-  }], null, null);
-})();
+  takeUntil
+} from "./chunk-ZZ67MR3E.js";
+import "./chunk-4MWRP73S.js";
 
 // node_modules/ng-zorro-antd/fesm2022/ng-zorro-antd-list.mjs
-var _c02 = ["*"];
+var _c0 = ["*"];
 function NzListItemMetaAvatarComponent_Conditional_1_Template(rf, ctx) {
   if (rf & 1) {
     ɵɵelement(0, "nz-avatar", 1);
@@ -788,7 +524,7 @@ var NzListItemMetaTitleComponent = class _NzListItemMetaTitleComponent {
       exportAs: ["nzListItemMetaTitle"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 2,
       vars: 0,
       consts: [[1, "ant-list-item-meta-title"]],
@@ -834,7 +570,7 @@ var NzListItemMetaDescriptionComponent = class _NzListItemMetaDescriptionCompone
       exportAs: ["nzListItemMetaDescription"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 2,
       vars: 0,
       consts: [[1, "ant-list-item-meta-description"]],
@@ -883,7 +619,7 @@ var NzListItemMetaAvatarComponent = class _NzListItemMetaAvatarComponent {
       exportAs: ["nzListItemMetaAvatar"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 3,
       vars: 1,
       consts: [[1, "ant-list-item-meta-avatar"], [3, "nzSrc"]],
@@ -1086,7 +822,7 @@ var NzListItemExtraComponent = class _NzListItemExtraComponent {
       exportAs: ["nzListItemExtra"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 1,
       vars: 0,
       template: function NzListItemExtraComponent_Template(rf, ctx) {
@@ -1137,7 +873,7 @@ var NzListItemActionComponent = class _NzListItemActionComponent {
       exportAs: ["nzListItemAction"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 1,
       vars: 0,
       template: function NzListItemActionComponent_Template(rf, ctx) {
@@ -1347,7 +1083,7 @@ var NzListHeaderComponent = class _NzListHeaderComponent {
       exportAs: ["nzListHeader"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 1,
       vars: 0,
       template: function NzListHeaderComponent_Template(rf, ctx) {
@@ -1390,7 +1126,7 @@ var NzListFooterComponent = class _NzListFooterComponent {
       exportAs: ["nzListFooter"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 1,
       vars: 0,
       template: function NzListFooterComponent_Template(rf, ctx) {
@@ -1433,7 +1169,7 @@ var NzListPaginationComponent = class _NzListPaginationComponent {
       exportAs: ["nzListPagination"],
       standalone: true,
       features: [ɵɵStandaloneFeature],
-      ngContentSelectors: _c02,
+      ngContentSelectors: _c0,
       decls: 1,
       vars: 0,
       template: function NzListPaginationComponent_Template(rf, ctx) {

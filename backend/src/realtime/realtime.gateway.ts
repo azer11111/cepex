@@ -152,6 +152,20 @@ export class RealtimeGateway implements OnGatewayConnection, OnGatewayDisconnect
         this.server.to(`deal_${data.dealId}`).emit('newMessage', messageData);
     }
 
+    @SubscribeMessage('webrtc-signal')
+    async handleWebRTCSignal(@ConnectedSocket() client: Socket, @MessageBody() signal: any) {
+        const userId = client.data.userId;
+
+        if (!userId) {
+            client.emit('error', { message: 'Not authenticated' });
+            return;
+        }
+
+        // Forward the signal to the target user
+        this.server.emit(`webrtc-signal-${signal.to}`, signal);
+        this.logger.log(`WebRTC signal forwarded from ${userId} to ${signal.to}`);
+    }
+
     // Helper to send system notifications
     sendNotification(userId: string, notification: any) {
         this.server.emit(`notification_${userId}`, notification);

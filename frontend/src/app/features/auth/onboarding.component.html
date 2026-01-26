@@ -56,7 +56,7 @@
 
             <div *ngIf="current === 1" class="text-center">
                 <p class="text-secondary mb-4">Please upload your business registration and identity documents.</p>
-                <nz-upload nzType="drag" [nzMultiple]="true" [nzLimit]="3">
+                <nz-upload nzType="drag" [nzMultiple]="true" [nzLimit]="3" [nzCustomRequest]="customUpload">
                     <p class="ant-upload-drag-icon">
                         <i nz-icon nzType="inbox"></i>
                     </p>
@@ -66,6 +66,27 @@
                         files
                     </p>
                 </nz-upload>
+
+                <div class="mt-3 text-start" *ngIf="uploadProgress > 0">
+                    <div class="text-secondary mb-1">Upload / OCR progress: {{ uploadProgress }}%</div>
+                    <div class="text-secondary mb-1" *ngIf="ocrPage">Processing page {{ ocrPage.current }}/{{ ocrPage.total }}</div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" role="progressbar" [style.width.%]="uploadProgress"></div>
+                    </div>
+                </div>
+
+                <div class="mt-3 text-start" *ngIf="uploadError">
+                    <div class="text-danger">{{ uploadError }}</div>
+                </div>
+
+                <div class="mt-3 text-start" *ngIf="ocrText">
+                    <h5 class="text-white mb-2">Detected description</h5>
+                    <div class="text-secondary" *ngIf="ocrExtracted?.company_name || ocrExtracted?.tax_id">
+                        <div *ngIf="ocrExtracted?.company_name"><strong>Company:</strong> {{ ocrExtracted?.company_name }}</div>
+                        <div *ngIf="ocrExtracted?.tax_id"><strong>Tax ID:</strong> {{ ocrExtracted?.tax_id }}</div>
+                    </div>
+                    <pre class="mt-2" style="white-space: pre-wrap; color: #c9d1d9;">{{ ocrText }}</pre>
+                </div>
             </div>
 
             <div *ngIf="current === 2" class="text-center">

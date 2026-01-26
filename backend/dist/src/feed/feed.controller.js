@@ -14,8 +14,10 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FeedController = void 0;
 const common_1 = require("@nestjs/common");
+const swagger_1 = require("@nestjs/swagger");
 const feed_service_1 = require("./feed.service");
 const at_guard_1 = require("../common/guards/at.guard");
+const feed_dto_1 = require("./dto/feed.dto");
 let FeedController = class FeedController {
     constructor(feedService) {
         this.feedService = feedService;
@@ -23,25 +25,46 @@ let FeedController = class FeedController {
     async getGlobalFeed() {
         return this.feedService.getGlobalFeed();
     }
-    async getDealFeed(dealId) {
-        return this.feedService.getDealFeed(dealId);
+    async getDealFeed(params) {
+        return this.feedService.getDealFeed(params.dealId);
+    }
+    async createFeedEntry(dto, req) {
+        return this.feedService.createFeedEntry(dto.dealId, dto.content, dto.type, req.user.userId);
     }
 };
 exports.FeedController = FeedController;
 __decorate([
     (0, common_1.Get)('global'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get global feed (all deals)' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'List of feed entries' }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], FeedController.prototype, "getGlobalFeed", null);
 __decorate([
     (0, common_1.Get)('deal/:dealId'),
-    __param(0, (0, common_1.Param)('dealId')),
+    (0, swagger_1.ApiOperation)({ summary: 'Get feed entries for a specific deal' }),
+    (0, swagger_1.ApiParam)({ name: 'dealId', description: 'Deal ID' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'List of deal feed entries' }),
+    __param(0, (0, common_1.Param)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [feed_dto_1.DealIdParamDto]),
     __metadata("design:returntype", Promise)
 ], FeedController.prototype, "getDealFeed", null);
+__decorate([
+    (0, common_1.Post)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Create a new feed entry' }),
+    (0, swagger_1.ApiResponse)({ status: 201, description: 'Feed entry created' }),
+    (0, swagger_1.ApiResponse)({ status: 400, description: 'Invalid input' }),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [feed_dto_1.CreateFeedEntryDto, Object]),
+    __metadata("design:returntype", Promise)
+], FeedController.prototype, "createFeedEntry", null);
 exports.FeedController = FeedController = __decorate([
+    (0, swagger_1.ApiTags)('feed'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.Controller)('feed'),
     (0, common_1.UseGuards)(at_guard_1.AtGuard),
     __metadata("design:paramtypes", [feed_service_1.FeedService])

@@ -1,8 +1,9 @@
 import { CompaniesService } from './companies.service';
+import { OnboardCompanyDto } from './dto/companies.dto';
 export declare class CompaniesController {
     private readonly companiesService;
     constructor(companiesService: CompaniesService);
-    onboard(req: any, body: any): Promise<{
+    onboard(req: any, dto: OnboardCompanyDto): Promise<{
         id: string;
         name: string;
         taxId: string;

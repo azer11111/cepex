@@ -14,20 +14,22 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MeetingsController = void 0;
 const common_1 = require("@nestjs/common");
+const swagger_1 = require("@nestjs/swagger");
 const meetings_service_1 = require("./meetings.service");
 const at_guard_1 = require("../common/guards/at.guard");
+const meetings_dto_1 = require("./dto/meetings.dto");
 let MeetingsController = class MeetingsController {
     constructor(meetingsService) {
         this.meetingsService = meetingsService;
     }
-    async propose(dealId, body) {
-        return this.meetingsService.proposeMeeting(dealId, new Date(body.startTime), new Date(body.endTime));
+    async propose(params, dto) {
+        return this.meetingsService.proposeMeeting(params.dealId, new Date(dto.startTime), new Date(dto.endTime));
     }
-    async vote(proposalId, req, body) {
-        return this.meetingsService.voteOnMeeting(proposalId, req.user.userId, body.vote);
+    async vote(params, req, dto) {
+        return this.meetingsService.voteOnMeeting(params.proposalId, req.user.userId, dto.vote);
     }
-    async getProposals(dealId) {
-        return this.meetingsService.getProposals(dealId);
+    async getProposals(params) {
+        return this.meetingsService.getProposals(params.dealId);
     }
     async getMyMeetings(req) {
         return this.meetingsService.getMyMeetings(req.user.userId);
@@ -36,36 +38,51 @@ let MeetingsController = class MeetingsController {
 exports.MeetingsController = MeetingsController;
 __decorate([
     (0, common_1.Post)('propose/:dealId'),
-    __param(0, (0, common_1.Param)('dealId')),
+    (0, swagger_1.ApiOperation)({ summary: 'Propose a meeting for a deal' }),
+    (0, swagger_1.ApiParam)({ name: 'dealId', description: 'Deal ID' }),
+    (0, swagger_1.ApiResponse)({ status: 201, description: 'Meeting proposal created' }),
+    (0, swagger_1.ApiResponse)({ status: 400, description: 'Invalid input' }),
+    __param(0, (0, common_1.Param)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [meetings_dto_1.DealIdParamDto, meetings_dto_1.ProposeMeetingDto]),
     __metadata("design:returntype", Promise)
 ], MeetingsController.prototype, "propose", null);
 __decorate([
     (0, common_1.Post)('vote/:proposalId'),
-    __param(0, (0, common_1.Param)('proposalId')),
+    (0, swagger_1.ApiOperation)({ summary: 'Vote on a meeting proposal' }),
+    (0, swagger_1.ApiParam)({ name: 'proposalId', description: 'Meeting proposal ID' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Vote recorded' }),
+    (0, swagger_1.ApiResponse)({ status: 400, description: 'Already voted or invalid input' }),
+    __param(0, (0, common_1.Param)()),
     __param(1, (0, common_1.Request)()),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object, Object]),
+    __metadata("design:paramtypes", [meetings_dto_1.ProposalIdParamDto, Object, meetings_dto_1.VoteMeetingDto]),
     __metadata("design:returntype", Promise)
 ], MeetingsController.prototype, "vote", null);
 __decorate([
     (0, common_1.Get)('deal/:dealId'),
-    __param(0, (0, common_1.Param)('dealId')),
+    (0, swagger_1.ApiOperation)({ summary: 'Get all meeting proposals for a deal' }),
+    (0, swagger_1.ApiParam)({ name: 'dealId', description: 'Deal ID' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'List of meeting proposals' }),
+    __param(0, (0, common_1.Param)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [meetings_dto_1.DealIdParamDto]),
     __metadata("design:returntype", Promise)
 ], MeetingsController.prototype, "getProposals", null);
 __decorate([
     (0, common_1.Get)('my-meetings'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get all meetings for the current user' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'List of user meetings' }),
     __param(0, (0, common_1.Request)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], MeetingsController.prototype, "getMyMeetings", null);
 exports.MeetingsController = MeetingsController = __decorate([
+    (0, swagger_1.ApiTags)('meetings'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.Controller)('meetings'),
     (0, common_1.UseGuards)(at_guard_1.AtGuard),
     __metadata("design:paramtypes", [meetings_service_1.MeetingsService])

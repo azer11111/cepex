@@ -135,6 +135,8 @@ model MeetingVote {
   user       User            @relation(fields: [userId], references: [id])
   vote       Boolean
   createdAt  DateTime        @default(now())
+
+  @@unique([proposalId, userId])
 }
 
 model Document {

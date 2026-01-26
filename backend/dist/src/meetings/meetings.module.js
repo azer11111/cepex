@@ -10,11 +10,13 @@ exports.MeetingsModule = void 0;
 const common_1 = require("@nestjs/common");
 const meetings_service_1 = require("./meetings.service");
 const meetings_controller_1 = require("./meetings.controller");
+const realtime_module_1 = require("../realtime/realtime.module");
 let MeetingsModule = class MeetingsModule {
 };
 exports.MeetingsModule = MeetingsModule;
 exports.MeetingsModule = MeetingsModule = __decorate([
     (0, common_1.Module)({
+        imports: [realtime_module_1.RealtimeModule],
         providers: [meetings_service_1.MeetingsService],
         controllers: [meetings_controller_1.MeetingsController],
         exports: [meetings_service_1.MeetingsService],

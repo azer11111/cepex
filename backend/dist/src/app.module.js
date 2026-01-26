@@ -19,7 +19,14 @@ const meetings_module_1 = require("./meetings/meetings.module");
 const realtime_module_1 = require("./realtime/realtime.module");
 const feed_module_1 = require("./feed/feed.module");
 const dashboard_module_1 = require("./dashboard/dashboard.module");
+const health_controller_1 = require("./health/health.controller");
+const logger_middleware_1 = require("./common/middleware/logger.middleware");
 let AppModule = class AppModule {
+    configure(consumer) {
+        consumer
+            .apply(logger_middleware_1.LoggerMiddleware)
+            .forRoutes('*');
+    }
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
@@ -37,7 +44,7 @@ exports.AppModule = AppModule = __decorate([
             feed_module_1.FeedModule,
             dashboard_module_1.DashboardModule,
         ],
-        controllers: [],
+        controllers: [health_controller_1.HealthController],
         providers: [],
     })
 ], AppModule);

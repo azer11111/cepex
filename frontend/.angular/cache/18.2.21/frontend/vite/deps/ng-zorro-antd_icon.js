@@ -10,16 +10,19 @@ import {
   NzIconService,
   provideNzIcons,
   provideNzIconsPatch
-} from "./chunk-PNUECZ7P.js";
-import "./chunk-O5YNWB4S.js";
+} from "./chunk-XHEYBINH.js";
+import "./chunk-JKLXCAF6.js";
 import "./chunk-BQ76GOFF.js";
-import "./chunk-JYBTLCFY.js";
-import "./chunk-XI4MR4YW.js";
-import "./chunk-WYTPSNDP.js";
-import "./chunk-PGR3QVNY.js";
-import "./chunk-4AURWUPA.js";
-import "./chunk-QBCEYOXO.js";
-import "./chunk-J7TLHBE7.js";
+import "./chunk-FAQQCBDF.js";
+import "./chunk-42QVGJHM.js";
+import "./chunk-33TPYRXY.js";
+import "./chunk-VYLTASIU.js";
+import "./chunk-NMJRWWCB.js";
+import "./chunk-J6IAX5CB.js";
+import "./chunk-IC62NIWK.js";
+import "./chunk-ISM5WLAM.js";
+import "./chunk-ZZ67MR3E.js";
+import "./chunk-4MWRP73S.js";
 export {
   DEFAULT_TWOTONE_COLOR,
   NZ_ICONS,

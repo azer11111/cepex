@@ -14,6 +14,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DashboardController = void 0;
 const common_1 = require("@nestjs/common");
+const swagger_1 = require("@nestjs/swagger");
 const dashboard_service_1 = require("./dashboard.service");
 const at_guard_1 = require("../common/guards/at.guard");
 let DashboardController = class DashboardController {
@@ -27,12 +28,17 @@ let DashboardController = class DashboardController {
 exports.DashboardController = DashboardController;
 __decorate([
     (0, common_1.Get)('stats'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get dashboard statistics for current user' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Dashboard statistics' }),
+    (0, swagger_1.ApiResponse)({ status: 404, description: 'User or company not found' }),
     __param(0, (0, common_1.Request)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], DashboardController.prototype, "getStats", null);
 exports.DashboardController = DashboardController = __decorate([
+    (0, swagger_1.ApiTags)('dashboard'),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.Controller)('dashboard'),
     (0, common_1.UseGuards)(at_guard_1.AtGuard),
     __metadata("design:paramtypes", [dashboard_service_1.DashboardService])

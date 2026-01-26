@@ -6,7 +6,6 @@ import { AuthService } from '../../core/services/auth.service';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzButtonModule } from 'ng-zorro-antd/button';
-import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
 import { NzMessageService } from 'ng-zorro-antd/message';
 
 @Component({
@@ -18,8 +17,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
         RouterLink,
         NzFormModule,
         NzInputModule,
-        NzButtonModule,
-        NzCheckboxModule
+        NzButtonModule
     ],
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css']
@@ -36,15 +34,16 @@ export class LoginComponent {
     ) {
         this.loginForm = this.fb.group({
             email: ['', [Validators.required, Validators.email]],
-            password: ['', [Validators.required, Validators.minLength(8)]],
-            remember: [true]
+            password: ['', [Validators.required, Validators.minLength(8)]]
         });
     }
 
     submitForm(): void {
         if (this.loginForm.valid) {
             this.isLoading = true;
-            this.authService.login(this.loginForm.value).subscribe({
+            // Only send email and password, exclude remember field
+            const { email, password } = this.loginForm.value;
+            this.authService.login({ email, password }).subscribe({
                 next: () => {
                     this.isLoading = false;
                     this.message.success('Login successful');

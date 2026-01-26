@@ -1,11 +1,22 @@
 import { DealsService } from './deals.service';
+import { InitiateDealDto, DealIdParamDto } from './dto/deals.dto';
 export declare class DealsController {
     private readonly dealsService;
     constructor(dealsService: DealsService);
-    initiateDeal(req: any, body: {
-        partnerCompanyId: string;
-        title: string;
-    }): Promise<{
+    initiateDeal(req: any, dto: InitiateDealDto): Promise<{
+        participants: ({
+            user: {
+                id: string;
+                email: string;
+                firstName: string;
+                lastName: string;
+            };
+        } & {
+            id: string;
+            dealId: string;
+            userId: string;
+        })[];
+    } & {
         id: string;
         title: string;
         description: string | null;
@@ -46,7 +57,7 @@ export declare class DealsController {
         createdAt: Date;
         updatedAt: Date;
     })[]>;
-    getDealRoom(dealId: string): Promise<{
+    getDealRoom(params: DealIdParamDto): Promise<{
         deal: {
             participants: ({
                 user: {

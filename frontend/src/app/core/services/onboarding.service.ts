@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { AuthService } from './auth.service';
+import { ApiResponse, extractData } from '../utils/response.util';
 
 @Injectable({
     providedIn: 'root'
@@ -12,7 +13,8 @@ export class OnboardingService {
     constructor(private http: HttpClient, private authService: AuthService) { }
 
     onboardCompany(companyData: any): Observable<any> {
-        return this.http.post<any>(`${this.apiUrl}/onboard`, companyData).pipe(
+        return this.http.post<ApiResponse<any>>(`${this.apiUrl}/onboard`, companyData).pipe(
+            extractData(),
             tap(company => {
                 // Update user in local storage to include companyId
                 const user = this.authService.currentUser();
@@ -23,5 +25,9 @@ export class OnboardingService {
                 }
             })
         );
+    }
+
+    getMyCompany(): Observable<any> {
+        return this.http.get<ApiResponse<any>>(`${this.apiUrl}/me`).pipe(extractData());
     }
 }

@@ -2,6 +2,7 @@ import { Component, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
 import { AuthService } from './core/services/auth.service';
+import { LoadingSpinnerComponent } from './core/components/loading-spinner.component';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -16,6 +17,7 @@ import { NzAvatarModule } from 'ng-zorro-antd/avatar';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
+    LoadingSpinnerComponent,
     NzLayoutModule,
     NzMenuModule,
     NzIconModule,

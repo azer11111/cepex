@@ -1,11 +1,38 @@
 import { MeetingsService } from './meetings.service';
+import { ProposeMeetingDto, VoteMeetingDto, DealIdParamDto, ProposalIdParamDto } from './dto/meetings.dto';
 export declare class MeetingsController {
     private readonly meetingsService;
     constructor(meetingsService: MeetingsService);
-    propose(dealId: string, body: {
-        startTime: string;
-        endTime: string;
-    }): Promise<{
+    propose(params: DealIdParamDto, dto: ProposeMeetingDto): Promise<{
+        deal: {
+            participants: ({
+                user: {
+                    id: string;
+                    email: string;
+                    password: string;
+                    firstName: string | null;
+                    lastName: string | null;
+                    role: import(".prisma/client").$Enums.Role;
+                    verificationStatus: import(".prisma/client").$Enums.VerificationStatus;
+                    companyId: string | null;
+                    createdAt: Date;
+                    updatedAt: Date;
+                };
+            } & {
+                id: string;
+                dealId: string;
+                userId: string;
+            })[];
+        } & {
+            id: string;
+            title: string;
+            description: string | null;
+            status: import(".prisma/client").$Enums.DealStatus;
+            companyId: string;
+            createdAt: Date;
+            updatedAt: Date;
+        };
+    } & {
         id: string;
         dealId: string;
         startTime: Date;
@@ -13,16 +40,12 @@ export declare class MeetingsController {
         status: string;
         createdAt: Date;
     }>;
-    vote(proposalId: string, req: any, body: {
-        vote: boolean;
-    }): Promise<{
-        id: string;
-        proposalId: string;
-        userId: string;
-        vote: boolean;
-        createdAt: Date;
+    vote(params: ProposalIdParamDto, req: any, dto: VoteMeetingDto): Promise<{
+        success: boolean;
+        allVoted: boolean;
+        status: string;
     }>;
-    getProposals(dealId: string): Promise<({
+    getProposals(params: DealIdParamDto): Promise<({
         votes: ({
             user: {
                 firstName: string;

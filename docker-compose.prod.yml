@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cepex-db-prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cepex_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cepex_password}
+      POSTGRES_DB: ${POSTGRES_DB:-cepex_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cepex-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cepex_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: cepex-redis-prod
+    networks:
+      - cepex-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: cepex-ai-service-prod
+    environment:
+      - OCR_LANGUAGES=${OCR_LANGUAGES:-en,fr}
+      - MATCHING_THRESHOLD=${MATCHING_THRESHOLD:-0.3}
+    networks:
+      - cepex-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cepex-backend-prod
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-cepex_user}:${POSTGRES_PASSWORD:-cepex_password}@postgres:5432/${POSTGRES_DB:-cepex_db}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+      - AI_SERVICE_URL=http://ai-service:8000
+      - REDIS_URL=redis://redis:6379
+      - STORAGE_PATH=${STORAGE_PATH:-/app/storage}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+      - NODE_ENV=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    volumes:
+      - storage_data:/app/storage
+    networks:
+      - cepex-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cepex-frontend-prod
+    ports:
+      - "80:8080"
+    depends_on:
+      - backend
+    networks:
+      - cepex-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  storage_data:
+    driver: local
+
+networks:
+  cepex-network:
+    driver: bridge

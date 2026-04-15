@@ -74,7 +74,7 @@ services:
       - "3000:3000"
     environment:
       - DATABASE_URL=postgresql://cepex_user:cepex_password@postgres:5432/cepex_db
-      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET must be set}
       - JWT_EXPIRES_IN=7d
       - AI_SERVICE_URL=http://ai-service:8000
       - REDIS_URL=redis://redis:6379

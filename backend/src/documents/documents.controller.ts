@@ -8,6 +8,7 @@ import {
     UseInterceptors,
     Body,
     UseGuards,
+    Request,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiConsumes, ApiBody } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -80,10 +81,11 @@ export class DocumentsController {
     })
     @ApiResponse({ status: 201, description: 'OCR job created' })
     async startOcrJob(
+        @Request() req: any,
         @UploadedFile() file: Express.Multer.File,
         @Body('companyId') companyId: string,
     ) {
-        return this.documentsService.startOcrJob(file, companyId);
+        return this.documentsService.startOcrJob(file, companyId, req.user.userId);
     }
 
     @Sse('ocr-jobs/:jobId/events')

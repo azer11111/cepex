@@ -1,4 +1,4 @@
-import { Injectable, MessageEvent, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, Injectable, MessageEvent, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { PrismaService } from '../prisma/prisma.service';
 import { lastValueFrom } from 'rxjs';
@@ -53,7 +53,19 @@ export class DocumentsService {
         }
     }
 
-    async startOcrJob(file: Express.Multer.File, companyId: string) {
+    async startOcrJob(file: Express.Multer.File, companyId: string, userId: string) {
+        const isOwnCompany = await this.prisma.user.findFirst({
+            where: {
+                id: userId,
+                companyId,
+            },
+            select: { id: true },
+        });
+
+        if (!isOwnCompany) {
+            throw new ForbiddenException('Not allowed to run OCR for this company');
+        }
+
         const jobId = randomUUID();
         const token = randomUUID();
 
@@ -124,12 +136,6 @@ export class DocumentsService {
                     url: `uploads/${file.originalname}`,
                     ocrResults: ocrResults,
                 },
-            });
-
-            // Mark company as VERIFIED upon successful KYC OCR
-            await this.prisma.company.update({
-                where: { id: companyId },
-                data: { verificationStatus: 'VERIFIED' },
             });
 
             job.state = 'completed';
